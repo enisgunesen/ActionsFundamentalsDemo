@@ -1,0 +1,19 @@
+name: SimpleCI
+
+on: 
+  push:
+    branches:
+      - main
+    paths-ignore: [.github/workflows/**]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6.1.0
+      - run: echo "Building..."
+  deploy-app:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Deploying..." 
