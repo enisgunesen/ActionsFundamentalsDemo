@@ -1,0 +1,35 @@
+name: AdvancedCI
+
+on: 
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  APP_NAME: myapp
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6.1.0
+      
+      - name: Failed
+        run: echo "failing..."; exit 1
+        continue-on-error: true
+            
+      - name: Feature branch step
+        if: startsWith( github.ref, 'ref/heads/feature')
+        run:  echo "feature branch step running..."
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "$APP_NAME deploy ediliyor"
+
+
+
+      
+      
