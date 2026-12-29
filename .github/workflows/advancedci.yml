@@ -40,6 +40,8 @@ jobs:
     needs: build
     if: ${{ !contains(github.event.head_commit.message, '[skip deploy]') }}
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
     env:
       DEPLOYVERSION: ${{ inputs.version || needs.build.outputs.buildversion }}
     steps:
@@ -52,6 +54,14 @@ jobs:
 
       -  run: |
           echo "run number: $GITHUB_RUN_NUMBER"
+
+      - name: Create issue on error
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh issue create --title "Deploy failed version: $DEPLOYVERSION,  run: $GITHUB_RUN_NUMBER" --body "Triggered by: $GITHUB_ACTOR" 
 
 
 
