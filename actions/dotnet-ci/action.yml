@@ -1,0 +1,16 @@
+name: .NET CI
+description: restore, build 
+inputs:
+  dotnet-version:
+    default: 10.0.x
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: ${{ inputs.dotnet-version }}
+    - shell: bash
+      run: |
+        dotnet restore
+        dotnet build -c release --no-restore 
+    
