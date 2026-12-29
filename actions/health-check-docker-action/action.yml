@@ -1,0 +1,17 @@
+name: Health Check
+description: Http status code 200 donene kadar bekler
+inputs:
+  url:
+    required: true
+  retries:
+    required: false
+    default: 10
+outputs:
+  attempts:
+    description: Kacinci denemede basarili oldu
+runs:
+  using: docker
+  image: Dockerfile
+  args:
+    - ${{ inputs.url }}
+    - ${{ inputs.retries }}
