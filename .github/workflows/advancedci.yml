@@ -1,5 +1,7 @@
 name: AdvancedCI
 
+run-name: ${{ format('triggered by {0}', github.actor) }}
+
 on: 
   push:
     branches: [main]
@@ -25,6 +27,7 @@ jobs:
 
   deploy:
     needs: build
+    if: ${{ contains(github.event.head_commit.message, '[skip deploy]') }}
     runs-on: ubuntu-latest
     steps:
       - run: echo "$APP_NAME deploy ediliyor"
