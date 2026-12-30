@@ -1,0 +1,22 @@
+name: release
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "building..."
+
+  Dev:
+    needs: build
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: Dev
+      
+  PreProd:
+    needs: [build, Dev]
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: PreProd
+  
+  
