@@ -1,0 +1,45 @@
+name: node-cache-demo
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: package.json oluştur
+        run: |
+          cat > package.json <<'EOF'
+          {
+            "name": "node-cache-demo",
+            "version": "1.0.0",
+            "private": true,
+            "dependencies": {
+              "lodash": "4.17.21"
+            }
+          }
+          EOF
+          
+      - name: package-lock.json oluştur
+        run: npm install --package-lock-only
+
+      - name: npm cache
+        id: npm-cache
+        uses: actions/cache@v5.1.0
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-npm-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-npm-
+
+      - run: |
+          echo "Cache hit oldu mu: ${{ steps.npm-cache.outputs.cache-hit }}"
+        
+
+
+
+
+
+
+
+        
