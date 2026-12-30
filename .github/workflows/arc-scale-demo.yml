@@ -1,0 +1,16 @@
+name: arc-scale-demo
+on: workflow_dispatch
+
+jobs:
+  test:
+    name: ${{ matrix.service }} - ${{ matrix.test }}
+    strategy:
+      matrix:
+        service: [payment-api, account-api, card-api]
+        test: [unit, integration]
+    runs-on: arc-demo2
+    steps:
+      - run: |
+          echo ${{ matrix.service }} - ${{ matrix.test }}
+          echo "Runner pod $(hostname)"
+          sleep 30
