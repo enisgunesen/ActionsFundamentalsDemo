@@ -8,7 +8,7 @@ jobs:
     name: Build
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Building app.."; exit 1;
+      - run: echo "Building app.."; 
 
   deploy:
     name: Dev Deploy
@@ -20,7 +20,7 @@ jobs:
       DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
     steps:
       - run: |
-          echo "Deploying server: $DEPLOY_SERVER pwd: $DEPLOY_PASSWORD "; 
+          echo "Deploying server: $DEPLOY_SERVER pwd: $DEPLOY_PASSWORD "; exit 1;
 
 
           
