@@ -1,0 +1,18 @@
+name: reusable-deploy
+on:
+  workflow_call: 
+    inputs:
+      environment:
+        required: true
+        type: string
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    env:
+      TARGET: ${{ inputs.environment }}
+    steps:
+      - name: Deploy
+        run: echo "Deploying... $TARGET"
+      
