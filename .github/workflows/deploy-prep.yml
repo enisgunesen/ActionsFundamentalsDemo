@@ -1,0 +1,14 @@
+name: PreProd Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy-preprod:
+    name: PreProd Deploy
+    runs-on: ubuntu-latest
+    environment: PreProd
+    steps:
+      - run: |
+          echo "Deploying preprod ${{ vars.DEPLOY_SERVER }} ${{ secrets.DEPLOY_PASSWORD }}"
